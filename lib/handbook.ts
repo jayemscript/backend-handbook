@@ -16,7 +16,7 @@ function parse(file:string):Topic {
   const text=fs.readFileSync(path.join(contentDir,file),"utf8").replace(/\r\n/g,"\n");
   const title=text.match(/^# (.+)$/m)?.[1];
   const rest=text.replace(/^# .+\n+/,"");
-  const summary=rest.match(/^(?!\s*#)(.+?)(?:\n\s*\n|$)/s)?.[1]?.replace(/\s+/g," ").trim();
+  const summary=rest.match(/^(?!\s*#)([\s\S]+?)(?:\n\s*\n|$)/)?.[1]?.replace(/\s+/g," ").trim();
   if(!title||!summary) throw new Error(`${file}: expected a topic heading and one-line summary.`);
   const sections=[...rest.matchAll(/^## (.+)\n([\s\S]*?)(?=^## |$(?![\s\S]))/gm)];
   const terms=sections.map((match)=>{
