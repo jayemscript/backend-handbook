@@ -1,5 +1,7 @@
 # Security and Cryptography
 
+Explore practical security principles for protecting data and applications.
+
 ## Hashing
 - Description: One-way conversion to a fixed-size value. Cannot be reversed.
 - Usage: File integrity checks (SHA-256).

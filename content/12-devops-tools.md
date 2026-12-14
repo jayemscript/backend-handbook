@@ -1,5 +1,7 @@
 # DevOps and Tools
 
+Learn the tools and practices used to build and run backend systems.
+
 ## Linux
 - Description: The usual server operating system.
 - Usage: Processes, permissions, logs, SSH.

@@ -1,5 +1,7 @@
 # Observability
 
+Use logs, metrics, and traces to understand application behavior.
+
 ## Logging
 - Description: Records of what happened.
 - Usage: Structured JSON logs with Pino or Winston. No secrets.

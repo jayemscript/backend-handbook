@@ -1,5 +1,7 @@
 # Testing
 
+Choose tests that help verify application behavior and service boundaries.
+
 ## Unit Test
 - Description: Tests one function or class alone.
 - Usage: Business logic. Jest, Vitest.

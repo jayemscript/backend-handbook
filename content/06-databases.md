@@ -1,5 +1,7 @@
 # Databases
 
+Learn how to store, query, and protect application data.
+
 ## PostgreSQL / MySQL
 - Description: Relational databases.
 - Usage: Structured data with relationships.

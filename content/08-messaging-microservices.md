@@ -1,5 +1,7 @@
 # Messaging and Microservices
 
+Understand queues, events, and the services that process them.
+
 ## Monolith
 - Description: One deployable application.
 - Usage: Best default for small teams.

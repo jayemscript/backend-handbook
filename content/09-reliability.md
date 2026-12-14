@@ -1,5 +1,7 @@
 # Reliability
 
+Learn techniques for keeping systems available and recovering from failures.
+
 ## Error Handling
 - Description: Dealing with failures in a predictable way.
 - Usage: Consistent error responses with no internal details.

@@ -1,5 +1,7 @@
 # Authentication and Authorization
 
+Learn how systems verify identity and control access to resources.
+
 ## Authentication
 - Description: Proving who you are.
 - Usage: Login.

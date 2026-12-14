@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# backend-handbook
 
-## Getting Started
+A static, Markdown-powered reference for backend engineering. Next.js renders the pages at build time. The exported site can be hosted on any static file server.
 
-First, run the development server:
+## Development
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
+Requires Node.js and pnpm. Install dependencies and start the development server:
+
+```sh
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). Run `pnpm lint` to check the source and `pnpm build` to create the static site in `out/`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Each Markdown file in `content/` describes one topic. Numeric filename prefixes control topic order and are omitted from the URL. For example, `01-api-design.md` becomes `/topics/api-design/`. Term URLs use a slug derived from each `##` heading.
 
-## Learn More
+Start a topic file with its title and a short summary:
 
-To learn more about Next.js, take a look at the following resources:
+```markdown
+# API Design
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Learn how to design clear APIs for clients and services.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Pagination
+```
 
-## Deploy on Vercel
+Add terms using `##` headings. The first paragraph after a term heading is its short description. For expanded entries, add `### Description`, `### Why it matters`, `### Usage`, and `### Common mistakes` sections. Add an optional `### Example` section with fenced code, and `### Related terms` with links to other term pages. Use existing topic and term slugs in related links, such as `/topics/api-design/rest-api/`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The app reads Markdown while building the site. New topic files and term headings are discovered automatically. Keep filenames and term headings unique after slug generation.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Static hosting
+
+Run `pnpm build`, then publish the generated `out/` directory. Configure the host to serve directory-style routes and use `404.html` for missing pages. The site has no runtime database or API server.

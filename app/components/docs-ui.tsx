@@ -1,0 +1,17 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
+
+type TopicLink={title:string;slug:string};
+type SearchItem={name:string;description:string;topic:string;href:string};
+export function DocsHeader({topics,searchIndex}:{topics:TopicLink[];searchIndex:SearchItem[]}){
+ const [query,setQuery]=useState("");const [theme,setTheme]=useState("system");const [open,setOpen]=useState(false);
+ useEffect(()=>{const saved=localStorage.getItem("handbook-theme")||"system";setTheme(saved);document.documentElement.dataset.theme=saved;},[]);
+ const results=useMemo(()=>{const q=query.trim().toLowerCase();if(!q)return[];return searchIndex.map(item=>({...item,rank:item.name.toLowerCase().includes(q)?0:item.description.toLowerCase().includes(q)?1:2})).filter(x=>x.rank<2).sort((a,b)=>a.rank-b.rank||a.name.localeCompare(b.name)).slice(0,8)},[query,searchIndex]);
+ function changeTheme(value:string){setTheme(value);localStorage.setItem("handbook-theme",value);document.documentElement.dataset.theme=value;}
+ return <><header className="topbar"><Link className="brand" href="/">backend<span>·</span>handbook</Link><button className="mobile-menu" aria-expanded={open} aria-controls="topic-sidebar" onClick={()=>setOpen(!open)}>{open?"Close":"Topics"}</button><div className="search-wrap"><label className="sr-only" htmlFor="site-search">Search terms</label><input id="site-search" type="search" placeholder="Search terms…" value={query} onChange={e=>setQuery(e.target.value)} onKeyDown={e=>{if(e.key==="Escape")setQuery("")}}/><kbd>Search</kbd>{query&&<div className="search-results" role="listbox" aria-label="Search results">{results.map(item=><Link role="option" key={item.href} href={item.href} onClick={()=>setQuery("")}><strong>{item.name}</strong><span>{item.topic} · {item.description}</span></Link>)}{results.length===0&&<p>No matching terms.</p>}</div>}</div><label className="theme-control"><span className="sr-only">Color theme</span><select aria-label="Color theme" value={theme} onChange={e=>changeTheme(e.target.value)}><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></header>{open&&<button className="drawer-backdrop" aria-label="Close topics" onClick={()=>setOpen(false)}/>}</>;
+}
+export function Sidebar({topics,current}:{topics:TopicLink[];current?:string}){return <aside id="topic-sidebar" className={`sidebar${current?"":" home-sidebar"}`}><p className="eyebrow">HANDBOOK</p><nav aria-label="Topics">{topics.map(t=><Link key={t.slug} aria-current={current===t.slug?"page":undefined} className={current===t.slug?"active":""} href={`/topics/${t.slug}/`}>{t.title}</Link>)}</nav></aside>}
+export function SearchIndexScript({data}:{data:SearchItem[]}){return <script type="application/json" id="search-index" dangerouslySetInnerHTML={{__html:JSON.stringify(data).replace(/</g,"\\u003c")}}/>}
+export function CodeCopyButtons(){useEffect(()=>{const buttons=[...document.querySelectorAll<HTMLButtonElement>(".copy-code")];const listeners=buttons.map(button=>{const handler=async()=>{try{await navigator.clipboard.writeText(button.dataset.code||"");button.textContent="Copied"}catch{button.textContent="Copy failed"}window.setTimeout(()=>button.textContent="Copy",1800)};button.addEventListener("click",handler);return()=>button.removeEventListener("click",handler)});return()=>listeners.forEach(remove=>remove())},[]);return null}

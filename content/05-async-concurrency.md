@@ -1,5 +1,7 @@
 # Async and Concurrency
 
+Understand asynchronous work and safe coordination between operations.
+
 ## Async
 - Description: Starting work without blocking while waiting for it.
 - Usage: `await` on database and network calls.

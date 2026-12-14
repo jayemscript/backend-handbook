@@ -1,5 +1,7 @@
 # HTTP and Networking
 
+Understand the protocols that connect clients, services, and servers.
+
 ## HTTP Methods
 - Description: GET, POST, PUT, PATCH, DELETE.
 - Usage: GET reads, POST creates, PUT replaces, PATCH updates partially, DELETE removes.

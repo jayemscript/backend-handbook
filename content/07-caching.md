@@ -1,5 +1,7 @@
 # Caching and Storage
 
+Explore caches and storage systems that make data access more efficient.
+
 ## Cache
 - Description: Fast temporary copy of data.
 - Usage: Reduce database load.
